@@ -1,13 +1,35 @@
-# ProofLayer Startup Blueprint
+# ProofLayer (Working MVP App)
 
-This repository contains a practical build plan for launching **ProofLayer**, a trust infrastructure startup that generates tamper-resistant proof for field operations.
+This repository now includes a working web app for ProofLayer, focused on turning field tasks into verifiable proof certificates.
 
-## Files
-- `PROOFLAYER_MODEL.md` — business model, product strategy, GTM, monetization, moat, and 90-day roadmap.
-- `IMPLEMENTATION_PLAN.md` — technical architecture, recommended stack, security baseline, and deployment checklist.
+## What the app does
+- Create field tasks (title, assignee, expected location, notes)
+- Capture proof for a task using:
+  - live camera capture (device/browser supported)
+  - geolocation (lat/lng + accuracy)
+  - verifier notes
+- Generate a tamper-evident SHA-256 proof hash
+- View a Proof Certificate page with the captured evidence
 
-## Suggested next steps
-1. Convert the MVP section into user stories and sprint tickets.
-2. Build a clickable prototype for field workflow and proof certificate UX.
-3. Secure 3 design partners and validate KPI improvements.
+## Quick start
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app/app.py
+```
 
+Open: `http://127.0.0.1:5000`
+
+## Project structure
+- `app/app.py` - Flask app, routes, SQLite setup, proof hashing
+- `app/templates/` - HTML templates for dashboard, proof capture, certificate
+- `app/static/` - styles + client-side geolocation logic
+- `app/uploads/` - uploaded evidence files (runtime)
+- `PROOFLAYER_MODEL.md` - business strategy blueprint
+- `IMPLEMENTATION_PLAN.md` - implementation/architecture blueprint
+
+## Notes
+- This is an MVP implementation for rapid validation and demos.
+- Data is stored in local SQLite (`app/prooflayer.db`).
+- For production, move to managed DB/object storage, stronger auth, and full security hardening.
