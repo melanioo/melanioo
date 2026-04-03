@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card certificate">
+  <h2>Proof Certificate</h2>
+  <p class="sub">Immutable task evidence record</p>
+
+  <div class="cert-grid">
+    <div><strong>Task:</strong> {{ task.title }}</div>
+    <div><strong>Assignee:</strong> {{ task.assignee }}</div>
+    <div><strong>Timestamp (UTC):</strong> {{ proof.created_at }}</div>
+    <div><strong>Location:</strong> {{ proof.lat }}, {{ proof.lng }}</div>
+    <div><strong>Accuracy:</strong> {{ proof.accuracy or 'n/a' }} m</div>
+    <div><strong>Status:</strong> <span class="badge success">Verified</span></div>
+  </div>
+
+  <div class="hash-box">
+    <strong>Proof Hash (SHA-256)</strong>
+    <code>{{ proof.proof_hash }}</code>
+  </div>
+
+  {% if proof.verifier_note %}
+    <p><strong>Verifier Note:</strong> {{ proof.verifier_note }}</p>
+  {% endif %}
+
+  <div>
+    <strong>Evidence File</strong><br />
+    <img class="evidence-img" src="{{ url_for('uploads', filename=proof.evidence_filename) }}" alt="Evidence image" />
+  </div>
+
+  <div class="action-row">
+    <a class="link-btn" href="{{ url_for('uploads', filename=proof.evidence_filename) }}" target="_blank">Open Original Evidence</a>
+    <a class="link-btn back" href="{{ url_for('index') }}">Back to Dashboard</a>
+  </div>
+</section>
+{% endblock %}
